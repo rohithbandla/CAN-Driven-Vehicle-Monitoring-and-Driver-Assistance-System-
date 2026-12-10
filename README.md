@@ -410,7 +410,7 @@ All frames use **Standard 11-bit Identifiers** at **$125\text{ kbps}$** (`RTR = 
 
 ## 👤 Author
 
-- **Student Name:** Shaik Peeran Babu
+- **Student Name:** Bandla Rohith Kumar
 - **Programme:** Embedded Systems — Vector India, Hyderabad
 - **Microcontroller Platform:** NXP LPC2129 (ARM7TDMI-S) with MCP2551 CAN Transceivers
 
