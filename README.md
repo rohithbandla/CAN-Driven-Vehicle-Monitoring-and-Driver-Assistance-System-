@@ -77,6 +77,9 @@ The system is a **distributed three-node CAN prototype** comprising:
 CAN_Vehicle_Monitoring_System/
 ├── README.md                               # Complete project documentation (this file)
 ├── CAN_Vehicle_Monitoring_System_Report.pdf # Engineering report, bug audit & pin reference
+├── docs/                                   # Architecture & workflow diagrams
+│   ├── system_architecture.png             # Three-node CAN bus block diagram
+│   └── system_workflow.png                 # End-to-end execution flowchart
 ├── MainNode/                               # Central Dashboard ECU (LPC2129)
 │   ├── main.uvproj                         # Keil µVision project file
 │   ├── Startup.s                           # ARM7 startup, IRQ vector & PLL clock setup
@@ -122,40 +125,9 @@ CAN_Vehicle_Monitoring_System/
 
 ## 🧩 System Architecture (Block Diagram)
 
-```text
-+---------------------------------------+         +-----------------------------------------------+
-|               MAIN NODE               |         |     INDICATOR & REVERSE ALERT NODE            |
-|          (NXP LPC2129 ECU)            |         |              (NXP LPC2129 ECU)                |
-|                                       |         |                                               |
-|  [20x4 LCD] <---- P0.8..P0.18         |         |  [8 Indicator LEDs] <--- P0.0..P0.7           |
-|  [DS18B20]  ----> P0.20 (1-Wire)      |         |    - Left : Scroll Right -> Left (P0.7..P0.0) |
-|  [Mode SW]  ----> P0.1  (EINT0)       |         |    - Right: Scroll Left -> Right (P0.0..P0.7) |
-|  [L.I SW]   ----> P0.3  (EINT1)       |         |  [STOP Alert LED]   <--- P0.19                |
-|  [R.I SW]   ----> P0.7  (EINT2)       |         |  [Alert Buzzer]     <--- P0.20                |
-|  [Buzzer]   <---- P0.19               |         |  [HC-SR05 Sensor]   <--> P0.16(TRIG)/P0.17(ECHO)
-|                                       |         |                                               |
-|  [On-Chip CAN1 Controller]            |         |  [On-Chip CAN1 Controller]                    |
-|     TD1 / RD1 (P0.25)                 |         |     TD1 / RD1 (P0.25)                         |
-+-------------------+-------------------+         +-----------------------+-----------------------+
-                    |                                                     |
-             [MCP2551 Transceiver]                                 [MCP2551 Transceiver]
-                    |                                                     |
-   [RT 120Ω] =======+====================== CANH =========================+======= [RT 120Ω]
-   [RT 120Ω] =======+====================== CANL =========================+======= [RT 120Ω]
-                                              |
-                                    [MCP2551 Transceiver]
-                                              |
-                              +---------------+---------------+
-                              |   TD1 / RD1 (P0.25)           |
-                              |  [On-Chip CAN1 Controller]    |
-                              |                               |
-                              |  [Fuel Gauge Pot] --> P0.28   |
-                              |                     (AD0.1)   |
-                              |                               |
-                              |          FUEL NODE            |
-                              |      (NXP LPC2129 ECU)        |
-                              +-------------------------------+
-```
+![System Architecture Block Diagram](docs/system_architecture.png)
+
+> **GitHub Note:** Save the uploaded **System Architecture Block Diagram** image into your repository at `docs/system_architecture.png` (or replace the path above via GitHub's drag-and-drop image uploader) so GitHub renders it automatically.
 
 **Signal & Data Flow:**
 
@@ -167,35 +139,9 @@ CAN_Vehicle_Monitoring_System/
 
 ## 🔄 Flow Chart & Execution Logic
 
-```text
-[Power-Up / Reset on All 3 LPC2129 Nodes]
-                    │
-                    ▼
-[PLL0 Locks CCLK = 60 MHz, PCLK = 15 MHz]
-[Init CAN1 @ 125 kbps (AFMR Bypass Enabled)]
-                    │
-     ┌──────────────┼──────────────────────────────┐
-     ▼              ▼                              ▼
-[MAIN NODE]   [INDICATOR/REV NODE]            [FUEL NODE]
-Init LCD,     Init LEDs, Buzzer,              Init ADC0 (CH1)
-DS18B20,      Timer0 & HC-SR05                     │
-EINT0/1/2          │                               ▼
-     │             ▼                          Read AD0.1 -> Fuel %
-     │        Drain CAN RX (0x200)                 │
-     │             │                          Delta >= 2% OR 1s?
-     │        ┌────┴────┐                     ├── Yes -> CAN Tx (0x100)
-     │        ▼         ▼                     └── No  -> Delay 100 ms
-     │     [FWD]     [REV]
-     │     Scroll    Measure HC-SR05
-     │     L/R LEDs  SAFE / WARN / STOP
-     │     (No Sonar) Drive Buzzer & LED
-     │               CAN Tx Status (0x300)
-     ▼
-Drain CAN RX (0x100 Fuel %, 0x300 Rev Status)
-Tx Pending Mode/Indicator Cmd (0x200)
-Read DS18B20 Temp every 1.5 s
-Update 20x4 LCD & Dashboard Buzzer
-```
+![System Workflow Flowchart](docs/system_workflow.png)
+
+> **GitHub Note:** Save the uploaded **System Workflow Flowchart** image into your repository at `docs/system_workflow.png` (or replace the path above via GitHub's drag-and-drop image uploader) so GitHub renders it automatically.
 
 **Execution Summary:**
 
@@ -410,7 +356,7 @@ All frames use **Standard 11-bit Identifiers** at **$125\text{ kbps}$** (`RTR = 
 
 ## 👤 Author
 
-- **Student Name:** Bandla Rohith Kumar
+- **Student Name:** Shaik Peeran Babu
 - **Programme:** Embedded Systems — Vector India, Hyderabad
 - **Microcontroller Platform:** NXP LPC2129 (ARM7TDMI-S) with MCP2551 CAN Transceivers
 
