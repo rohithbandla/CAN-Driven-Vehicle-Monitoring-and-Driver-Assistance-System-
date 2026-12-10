@@ -125,9 +125,7 @@ CAN_Vehicle_Monitoring_System/
 
 ## 🧩 System Architecture (Block Diagram)
 
-![System Architecture Block Diagram](docs/system_architecture.png)
-
-> **GitHub Note:** Save the uploaded **System Architecture Block Diagram** image into your repository at `docs/system_architecture.png` (or replace the path above via GitHub's drag-and-drop image uploader) so GitHub renders it automatically.
+<img width="2720" height="1530" alt="Gemini_Generated_Image_kzpkumkzpkumkzpk" src="https://github.com/user-attachments/assets/1d42e255-482b-476c-ae84-2ad7ab40202a" />
 
 **Signal & Data Flow:**
 
@@ -139,9 +137,8 @@ CAN_Vehicle_Monitoring_System/
 
 ## 🔄 Flow Chart & Execution Logic
 
-![System Workflow Flowchart](docs/system_workflow.png)
+<img width="1752" height="2336" alt="Gemini_Generated_Image_kzpkumkzpkumkzpk (1)" src="https://github.com/user-attachments/assets/47deead7-a4ae-4fdd-b6e7-e7e1a25a8973" />
 
-> **GitHub Note:** Save the uploaded **System Workflow Flowchart** image into your repository at `docs/system_workflow.png` (or replace the path above via GitHub's drag-and-drop image uploader) so GitHub renders it automatically.
 
 **Execution Summary:**
 
